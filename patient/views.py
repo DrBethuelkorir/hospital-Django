@@ -124,16 +124,13 @@ def make_payment(request):
         phone_number = request.POST.get('phone_number')
         amount_str = request.POST.get('amount')
 
-        # Keep the precise decimal for the DB record
         amount_decimal = Decimal(amount_str)
-
-        # M-Pesa requires an integer; round up so you don't undercharge
         amount_int = int(amount_decimal.quantize(Decimal('1'), rounding=ROUND_UP))
 
         payment = Payment.objects.create(
             patient_name=patient_name,
             phone_number=phone_number,
-            amount=amount_decimal,   # store the real amount
+            amount=amount_decimal,   
         )
 
         cl = MpesaClient()
